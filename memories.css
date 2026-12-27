@@ -15,7 +15,7 @@ body {
 }
 
 .container {
-background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.5)), url(./images/cris.jpg);
+background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.5)), url(./images/cris.webp);
 background-size: cover;
 position: relative;
 background-position: center;
