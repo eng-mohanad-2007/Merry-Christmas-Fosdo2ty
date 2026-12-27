@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+html {
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: hidden;
+}
+.snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.snow-layer {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 300%;
+    background-repeat: repeat;
+    animation: snowfall linear infinite;
+}
+
+/* Small and dense snow */
+.snow-one {
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, white 99%, transparent),
+        radial-gradient(2px 2px at 80px 100px, white 99%, transparent),
+        radial-gradient(2px 2px at 150px 60px, white 99%, transparent),
+        radial-gradient(2px 2px at 220px 150px, white 99%, transparent);
+    background-size: 250px 200px;
+    animation-duration: 8s;
+}
+
+/* Medium snow */
+.snow-two {
+    background-image:
+        radial-gradient(3px 3px at 40px 50px, white 99%, transparent),
+        radial-gradient(3px 3px at 180px 130px, white 99%, transparent),
+        radial-gradient(3px 3px at 100px 180px, white 99%, transparent);
+    background-size: 300px 250px;
+    opacity: 0.7;
+    animation-duration: 12s;
+    animation-delay: -6s;
+}
+
+/* Large snow */
+.snow-three {
+    background-image:
+        radial-gradient(4px 4px at 70px 80px, white 99%, transparent),
+        radial-gradient(4px 4px at 200px 180px, white 99%, transparent);
+    background-size: 350px 300px;
+    opacity: 0.5;
+    animation-duration: 16s;
+    animation-delay: -10s;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, -33.33%, 0);
+    }
+
+    25% {
+        transform: translate3d(15px, -16.66%, 0);
+    }
+
+    50% {
+        transform: translate3d(-10px, 0, 0);
+    }
+
+    75% {
+        transform: translate3d(15px, 16.66%, 0);
+    }
+
+    100% {
+        transform: translate3d(0, 33.33%, 0);
+    }
+}
+
+.container {
+    background:linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.5)), url(./images/cris.jpg);
+    background-size: cover;
+    position: relative;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+
+.title h1 {
+    color: #B99A68;
+}
+.title h2 {
+    margin: 15px 0;
+    color: #E8E0D3;
+    font-size: 20px;
+}
+
+.title p {
+    margin-bottom: 30px;
+    color: #E8E0D3;
+    font-size: 18px;
+}
+
+.btn {
+    text-decoration: none;
+    color: #E8E0D3;
+    background: #B99A68;
+    padding: 10px 12px;
+    font-size: 14px;
+    border-radius: 15px;
+    transition: 0.6s;
+}
+.btn:hover{
+  background: #E8E0D3;
+  color: #B99A68;
+}
+
+
+/* =========================
+   Responsive - Home Page
+========================= */
+
+/* Tablets */
+@media (max-width: 850px) {
+    .container {
+        padding: 25px;
+        background-position: center;
+    }
+
+    .title h1 {
+        font-size: 32px;
+    }
+
+    .title h2 {
+        font-size: 19px;
+    }
+
+    .title p {
+        font-size: 16px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .container {
+        min-height: 100svh;
+        padding: 20px;
+        background-position: center;
+    }
+
+    .title {
+        width: 100%;
+    }
+
+    .title h1 {
+        font-size: 26px;
+        line-height: 1.5;
+    }
+
+    .title h2 {
+        font-size: 18px;
+        margin: 12px 0;
+    }
+
+    .title p {
+        font-size: 14px;
+        line-height: 2;
+        margin-bottom: 25px;
+    }
+
+    .btn {
+        display: inline-block;
+        font-size: 13px;
+        padding: 11px 18px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 360px) {
+    .title h1 {
+        font-size: 22px;
+    }
+
+    .title h2 {
+        font-size: 16px;
+    }
+
+    .title p {
+        font-size: 13px;
+    }
+}

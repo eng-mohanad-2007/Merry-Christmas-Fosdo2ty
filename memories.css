@@ -1,0 +1,460 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+*{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: "Poppins", sans-serif;
+}
+
+html {
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.container {
+background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.5)), url(./images/cris.jpg);
+background-size: cover;
+position: relative;
+background-position: center;
+background-repeat: no-repeat;
+min-height: 100vh;
+padding-bottom: 40px;
+}
+.title h1 {
+color: #B99A68;
+}
+.title p {
+margin-bottom: 20px;
+color: #E8E0D3;
+font-size: 18px;
+}
+.btn {
+display: flex;
+margin: 0 auto;
+width: fit-content;
+text-decoration: none;
+color: #E8E0D3;
+justify-content: center;
+align-items: center;
+background: #B99A68;
+padding: 10px 12px;
+font-size: 14px;
+border-radius: 15px;
+transition: 0.6s;
+}
+header {
+display: flex;
+justify-content: center;
+align-items: center;
+text-align: center;
+padding: 2rem 0;
+}
+/* حاوية الجريد */
+.memories {
+display: grid;
+grid-template-columns: repeat(3, 250px);
+gap: 35px;
+justify-content: center;
+margin: 20px auto 0;
+padding: 20px;
+align-items: start;
+text-align: center;
+}
+/* إطار البولارويد */
+.memory-card {
+background-color: #eddbba;
+padding: 10px 10px 16px 10px;
+border-radius: 4px;
+box-shadow: 0 12px 25px rgba(0, 0, 0, 0.55);
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+/* توحيد حجم الصور بحجم مظبوط */
+.memory-card img {
+width: 100%;
+height: 270px;
+object-fit: cover;
+object-position: center;
+border-radius: 2px;
+display: block;
+}
+/* تنسيق الكلام تحت الصورة */
+.memories p {
+color: #2c2c2c;
+font-size: 16px;
+font-weight: 500;
+margin-top: 14px;
+}
+/* ميلان خفيف بشكل البولارويد */
+.memory-card:nth-child(odd) {
+transform: rotate(-2deg);
+}
+.memory-card:nth-child(even) {
+transform: rotate(2deg);
+}
+/* حركة ناعمة عند الوقوف بالماوس */
+.memory-card:hover {
+transform: scale(1.05) rotate(0deg);
+box-shadow: 0 16px 32px rgba(0, 0, 0, 0.7);
+position: relative;
+z-index: 2;
+}
+/* للموبايل */
+@media (max-width: 850px) {
+.memories {
+grid-template-columns: 250px;
+}
+}
+
+
+/* Snow Effect */
+
+.snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.snow-layer {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 300%;
+    background-repeat: repeat;
+    animation: snowfall linear infinite;
+}
+
+.snow-one {
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, white 99%, transparent),
+        radial-gradient(2px 2px at 80px 100px, white 99%, transparent),
+        radial-gradient(2px 2px at 150px 60px, white 99%, transparent),
+        radial-gradient(2px 2px at 220px 150px, white 99%, transparent);
+    background-size: 250px 200px;
+    animation-duration: 8s;
+}
+
+.snow-two {
+    background-image:
+        radial-gradient(3px 3px at 40px 50px, white 99%, transparent),
+        radial-gradient(3px 3px at 180px 130px, white 99%, transparent),
+        radial-gradient(3px 3px at 100px 180px, white 99%, transparent);
+    background-size: 300px 250px;
+    opacity: 0.7;
+    animation-duration: 12s;
+    animation-delay: -6s;
+}
+
+.snow-three {
+    background-image:
+        radial-gradient(4px 4px at 70px 80px, white 99%, transparent),
+        radial-gradient(4px 4px at 200px 180px, white 99%, transparent);
+    background-size: 350px 300px;
+    opacity: 0.5;
+    animation-duration: 16s;
+    animation-delay: -10s;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, -33.33%, 0);
+    }
+
+    25% {
+        transform: translate3d(15px, -16.66%, 0);
+    }
+
+    50% {
+        transform: translate3d(-10px, 0, 0);
+    }
+
+    75% {
+        transform: translate3d(15px, 16.66%, 0);
+    }
+
+    100% {
+        transform: translate3d(0, 33.33%, 0);
+    }
+}
+
+
+/* Floating Hearts */
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 11;
+}
+
+.hearts span {
+    position: absolute;
+    bottom: -50px;
+    font-size: 20px;
+    opacity: 0;
+    animation: floating-hearts 10s linear infinite;
+}
+
+/* Different heart positions and speeds */
+
+.hearts span:nth-child(1) {
+    left: 10%;
+    animation-duration: 9s;
+    animation-delay: 0s;
+}
+
+.hearts span:nth-child(2) {
+    left: 25%;
+    font-size: 15px;
+    animation-duration: 12s;
+    animation-delay: 2s;
+}
+
+.hearts span:nth-child(3) {
+    left: 45%;
+    font-size: 25px;
+    animation-duration: 10s;
+    animation-delay: 4s;
+}
+
+.hearts span:nth-child(4) {
+    left: 65%;
+    font-size: 17px;
+    animation-duration: 11s;
+    animation-delay: 1s;
+}
+
+.hearts span:nth-child(5) {
+    left: 80%;
+    font-size: 23px;
+    animation-duration: 13s;
+    animation-delay: 3s;
+}
+
+.hearts span:nth-child(6) {
+    left: 92%;
+    font-size: 16px;
+    animation-duration: 9s;
+    animation-delay: 5s;
+}
+
+/* Hearts Animation */
+
+@keyframes floating-hearts {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: translateY(-50vh) translateX(20px) rotate(20deg);
+        opacity: 0.8;
+    }
+
+    90% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-110vh) translateX(-20px) rotate(-20deg);
+        opacity: 0;
+    }
+}
+
+
+.last-surprise {
+    text-align: center;
+    margin: 50px auto;
+}
+
+#open-letter {
+    display: none;
+}
+
+.surprise-btn {
+    display: inline-block;
+    background: #B99A68;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.surprise-btn:hover {
+    transform: scale(1.08);
+    background: #a88755;
+}
+
+.love-letter {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px;
+    background: rgba(245, 239, 227, 0.95);
+    border-radius: 15px;
+    color: #4b3528;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: 0.6s;
+}
+
+#open-letter:checked ~ .love-letter {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.love-letter h2 {
+    color: #9b3030;
+    margin-bottom: 20px;
+}
+
+.love-letter p {
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.love-letter h3 {
+    color: #9b3030;
+}
+
+#open-letter:checked ~ .surprise-btn {
+    display: none;
+}
+
+.love-letter .btn {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+
+/* =========================
+   Responsive - Memories Page
+========================= */
+
+/* Tablets */
+@media (max-width: 850px) {
+    .container {
+        padding: 20px;
+    }
+
+    .memories {
+        grid-template-columns: repeat(2, 250px);
+        gap: 30px;
+    }
+
+    .title h1 {
+        font-size: 28px;
+    }
+
+    .love-letter {
+        width: 90%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+
+    header {
+        padding: 30px 10px 15px;
+    }
+
+    .title h1 {
+        font-size: 23px;
+    }
+
+    .title p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .memories {
+        grid-template-columns: minmax(0, 250px);
+        gap: 35px;
+        padding: 15px 0;
+        margin-top: 10px;
+    }
+
+    .memory-card img {
+        height: 250px;
+    }
+
+    .memory-card p {
+        font-size: 14px;
+    }
+
+    .memory-card:hover {
+        transform: scale(1.02) rotate(0deg);
+    }
+
+    .last-surprise {
+        margin: 35px auto;
+        padding: 0 10px;
+    }
+
+    .surprise-btn {
+        font-size: 14px;
+        padding: 12px 20px;
+    }
+
+    .love-letter {
+        width: 100%;
+        padding: 22px 16px;
+        margin: 25px auto;
+    }
+
+    .love-letter h2 {
+        font-size: 20px;
+    }
+
+    .love-letter p {
+        font-size: 14px;
+        line-height: 2;
+    }
+
+    .love-letter h3 {
+        font-size: 17px;
+    }
+
+    .love-letter .btn {
+        font-size: 13px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 360px) {
+    .title h1 {
+        font-size: 20px;
+    }
+
+    .memories {
+        grid-template-columns: minmax(0, 220px);
+    }
+
+    .memory-card img {
+        height: 230px;
+    }
+
+    .love-letter {
+        padding: 18px 12px;
+    }
+}
